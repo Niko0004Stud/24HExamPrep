@@ -1,0 +1,20 @@
+services:
+  sensors:
+    image: ghcr.io/osman-butt/exam-seismic-simulator:latest
+    environment:
+      STUDENT_APP_BASE_URL: "http://host.docker.internal:8080"
+#   SIMULATOR_INTERVAL_MS: 15000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  db: # image before or after restart?
+    image: mysql:8.4
+    restart: unless-stopped
+    #container_name: seismic_monitor_db
+    environment:
+      MYSQL_DATABASE: seismic_monitor_db
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:3307:3306"
