@@ -2,7 +2,7 @@ package org._4hexamtryone.model;
 
 import jakarta.persistence.*;
 
-@Entity
+//@Entity
 public class SensorInstance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

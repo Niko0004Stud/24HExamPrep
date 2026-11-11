@@ -1,36 +1,38 @@
 package org._4hexamtryone.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.EmbeddedColumnNaming;
 
 import java.time.LocalDateTime;
 
 @Entity
 public class SensorData {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    String readingId;
+    private String readingId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    SensorInstance sensorInstance;
+    /*@ManyToOne(cascade = CascadeType.ALL)
+    SensorInstance sensorInstance;*/
+    private String sensorId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    SensorLocation sensorLocation;
+    @Embedded
+    //@EmbeddedColumnNaming("sensor_")
+    private LocationClass SensorLocation;
 
-    Double estimatedDistanceToEpicenterKm;
-    Double estimatedMagnitude;
-    LocalDateTime recordedAt;
+    private Double estimatedDistanceToEpicenterKm;
+    private Double estimatedMagnitude;
+    private LocalDateTime recordedAt;
 
-    public SensorData(String readingId, SensorInstance sensorInstance,
-                      SensorLocation sensorLocation,
+    public SensorData(String readingId, String sensorId,
+                      LocationClass sensorLocation,
                       Double estimatedDistanceToEpicenterKm,
                       Double estimatedMagnitude,
                       LocalDateTime recordedAt) {
         this.readingId = readingId;
-        this.sensorInstance = sensorInstance;
-        this.sensorLocation = sensorLocation;
+        this.sensorId = sensorId;
+        this.SensorLocation = sensorLocation;
         this.estimatedDistanceToEpicenterKm = estimatedDistanceToEpicenterKm;
         this.estimatedMagnitude = estimatedMagnitude;
         this.recordedAt = recordedAt;
