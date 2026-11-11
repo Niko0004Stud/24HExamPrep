@@ -11,25 +11,26 @@ public class SensorData {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    String readingId;
+    private String readingId;
+    private String sensorId;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    SensorInstance sensorInstance;
+    @ManyToOne
+    private SensorDataEvent sensorDataEvent;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    SensorLocation sensorLocation;
+    @Embedded
+    private SensorLocation sensorLocation;
 
-    Double estimatedDistanceToEpicenterKm;
-    Double estimatedMagnitude;
-    LocalDateTime recordedAt;
+    private Double estimatedDistanceToEpicenterKm;
+    private Double estimatedMagnitude;
+    private LocalDateTime recordedAt;
 
-    public SensorData(String readingId, SensorInstance sensorInstance,
+    public SensorData(String readingId, String sensorId,
                       SensorLocation sensorLocation,
                       Double estimatedDistanceToEpicenterKm,
                       Double estimatedMagnitude,
                       LocalDateTime recordedAt) {
         this.readingId = readingId;
-        this.sensorInstance = sensorInstance;
+        this.sensorId = sensorId;
         this.sensorLocation = sensorLocation;
         this.estimatedDistanceToEpicenterKm = estimatedDistanceToEpicenterKm;
         this.estimatedMagnitude = estimatedMagnitude;

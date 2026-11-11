@@ -20,8 +20,6 @@ public class SensorController {
 
     @PostMapping
     void postSensorData(@RequestBody List<SensorDataIn> sensorData){
-        for (SensorDataIn s : sensorData){
-            sensorService.saveSensorData(s);
-        }
+
     }
 }
