@@ -37,14 +37,17 @@ public class SensorDataService {
 
     public void createAlert(List<SensorDataIn> sensorReadings){
         List<LocationWithDistance> measure = new ArrayList<>();
+        Double magnitude = 0.0;
         for(SensorDataIn s : sensorReadings){
+            magnitude+=s.estimatedMagnitude();
             Location location = new Location(s.sensorLocation().latitude(), s.sensorLocation().longitude());
             LocationWithDistance locationWithDistance = new LocationWithDistance(location, s.estimatedDistanceToEpicenterKm());
             measure.add(locationWithDistance);
         }
+        magnitude/=3.0;
         Location location = estimate(measure);
         LocationClass locationClass = new LocationClass(location.latitude, location.longitude);
-        Alert alert = new Alert(Status.UNDER_REVIEW, locationClass);
+        Alert alert = new Alert(Status.UNDER_REVIEW, locationClass, magnitude);
         alertRepository.save(alert);
 
     }
