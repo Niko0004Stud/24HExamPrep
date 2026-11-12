@@ -38,4 +38,8 @@ public class SensorData {
     }
 
     public SensorData(){}
+
+    public void setSensorDataEvent(SensorDataEvent sensorDataEvent) {
+        this.sensorDataEvent = sensorDataEvent;
+    }
 }

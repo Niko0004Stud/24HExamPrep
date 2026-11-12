@@ -2,13 +2,12 @@ package org._4hexamtryone.service;
 
 import jakarta.transaction.Transactional;
 import org._4hexamtryone.mapper.SensorMapper;
-import org._4hexamtryone.model.SensorData;
-import org._4hexamtryone.model.SensorDataEvent;
-import org._4hexamtryone.model.SensorLocation;
+import org._4hexamtryone.model.*;
 import org._4hexamtryone.record.SensorDataIn;
+import org._4hexamtryone.repository.AlarmRepository;
 import org._4hexamtryone.repository.SensorDataEventRepository;
-import org._4hexamtryone.repository.SensorDataRepository;
-import org._4hexamtryone.repository.SensorLocationRepository;
+import org._4hexamtryone.record.Location;
+
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -18,23 +17,36 @@ import java.util.List;
 @Transactional
 public class SensorDataService {
 
-    private final SensorDataRepository sensorDataRepository;
-    private final SensorLocationRepository sensorLocationRepository;
     private final SensorDataEventRepository sensorDataEventRepository;
+    private final AlarmRepository alarmRepository;
 
-    public SensorDataService(SensorDataRepository sensorDataRepository, SensorLocationRepository sensorLocationRepository, SensorDataEventRepository sensorDataEventRepository){
-        this.sensorDataRepository = sensorDataRepository;
-        this.sensorLocationRepository = sensorLocationRepository;
+    public SensorDataService(SensorDataEventRepository sensorDataEventRepository, AlarmRepository alarmRepository){
         this.sensorDataEventRepository = sensorDataEventRepository;
+        this.alarmRepository = alarmRepository;
     }
 
     public void handleIncomingSensorData(List<SensorDataIn> sensorDataEventIn){
         SensorDataEvent sensorDataEvent = SensorMapper.sensorDataToModel(sensorDataEventIn);
-        sensorDataEventRepository.save(sensorDataEvent);
 
         if(sensorDataEvent.getDataCount()==3){
-
+            Location epicenterLocation = estimate(getLocationWithDistanceList(sensorDataEventIn));
+            EpicenterLocation epicenter = SensorMapper.epicenterToModel(epicenterLocation);
+            alarmRepository.save(new Alarm(
+                    AlarmStatus.UNDER_REVIEW,
+                    epicenter,
+                    getAverageMagnitude(sensorDataEventIn),
+                    sensorDataEvent));
+        } else {
+            sensorDataEventRepository.save(sensorDataEvent);
         }
+    }
+
+    public Double getAverageMagnitude(List<SensorDataIn> sensorDataEventIn){
+        Double magnitude = 0.0;
+        for(SensorDataIn s : sensorDataEventIn){
+            magnitude+=s.estimatedMagnitude();
+        }
+        return magnitude/3.0;
     }
 
     public List<LocationWithDistance> getLocationWithDistanceList(List<SensorDataIn> sensorDataEventIn){
@@ -109,7 +121,5 @@ public class SensorDataService {
                 Math.toDegrees(epicenterLonRad)
         );
     }
-    // Hvor der er anvendt følgende data beholdere
-    public record Location(double latitude, double longitude) {}
     public record LocationWithDistance(Location location, double distance) {}
 }
