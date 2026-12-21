@@ -17,8 +17,8 @@ public class SensorController {
     }
 
     @PostMapping
-    void postSensorData(@RequestBody List<SensorDataIn> sensorData){
-        System.out.println("Data modtaget: "+sensorData.size());
+    void postSensorData(@RequestBody List<SensorDataIn> sensorData) {
+        System.out.println("Data modtaget: " + sensorData.size());
         sensorService.handleIncomingSensorData(sensorData);
     }
 }

@@ -27,4 +27,20 @@ public class Alarm {
     }
 
     public Alarm(){}
+
+    public Long getId() {
+        return id;
+    }
+
+    public AlarmStatus getStatus() {
+        return status;
+    }
+
+    public EpicenterLocation getEpicenter() {
+        return epicenter;
+    }
+
+    public Double getMagnitude() {
+        return magnitude;
+    }
 }
