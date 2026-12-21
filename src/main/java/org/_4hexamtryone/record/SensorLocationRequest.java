@@ -1,4 +1,4 @@
-package org._4hexamtryone;
+package org._4hexamtryone.record;
 
 public record SensorLocationRequest(
         Double latitude,
