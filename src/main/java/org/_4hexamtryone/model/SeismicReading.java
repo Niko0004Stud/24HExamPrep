@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name="seismic_readings")
 public class SeismicReading {
 
     @Id

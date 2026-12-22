@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@Table(name="seismic_alarms")
 public class SeismicAlarm {
 
     @Id
