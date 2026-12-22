@@ -14,4 +14,12 @@ public class SensorLocation {
     }
 
     public SensorLocation() { }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
 }

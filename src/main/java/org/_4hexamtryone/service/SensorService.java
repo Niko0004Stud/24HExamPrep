@@ -6,6 +6,7 @@ import org._4hexamtryone.model.EpicenterLocation;
 import org._4hexamtryone.model.SeismicAlarm;
 import org._4hexamtryone.model.SeismicReading;
 import org._4hexamtryone.record.SeismicReadingRequest;
+import org._4hexamtryone.record.SeismicReadingResponse;
 import org._4hexamtryone.repository.AlarmRepository;
 import org._4hexamtryone.repository.SensorRepository;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,15 @@ public class SensorService {
     public SensorService(SensorRepository sensorRepository, AlarmRepository alarmRepository){
         this.sensorRepository = sensorRepository;
         this.alarmRepository = alarmRepository;
+    }
+
+    public List<SeismicReadingResponse> getAllReadings(){
+        List<SeismicReading> readings = sensorRepository.findAll();
+        ArrayList<SeismicReadingResponse> response = new ArrayList<>();
+        for(SeismicReading r : readings){
+            response.add(SensorMapper.toDto(r));
+        }
+        return response;
     }
 
     public void createReading(List<SeismicReadingRequest> request){
