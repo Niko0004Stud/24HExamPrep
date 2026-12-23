@@ -35,4 +35,24 @@ public class SeismicAlarm {
         this.magnitude = magnitude;
         this.readings = readings;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public AlarmStatus getStatus() {
+        return status;
+    }
+
+    public EpicenterLocation getEpicenter() {
+        return epicenter;
+    }
+
+    public Double getMagnitude() {
+        return magnitude;
+    }
+
+    public List<SeismicReading> getReadings() {
+        return readings;
+    }
 }

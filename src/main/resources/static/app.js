@@ -1,50 +1,64 @@
-import{ getAllSeismicReadings} from "./api.js";
+import { getAllSeismicReadings, getAllSeismicAlarms} from "./api.js";
+import {createReadingRow, createTable} from "./components.js";
+const thSensorText = ["Reading id", "Sensor id", "Sensor Location",
+    "Est epi distance", "Est magnitude", "Time of recording"];
+
+const thAlarmText = ["Status", "Epicenter location", "Magnitude", "TBD: readings"];
+
 let readings = [];
+let alarms = [];
+const tableDiv = document.querySelector("#table-div");
 document.addEventListener("DOMContentLoaded", init);
 
-async function init(){
 
-    await refreshSensorReadings();
+async function init(){
+    document.querySelector("#sensor-data-btn").addEventListener("click", await refreshSensorReadings);
+    document.querySelector("#seismic-alarm-btn").addEventListener("click", await refreshSeismicAlarms);
 }
 
 async function refreshSensorReadings(){
     readings = await getAllSeismicReadings();
     renderReadings(readings); // test om man behøver at sende readings med her.
+    document.querySelector("#sensor-data-btn").hidden = true;
 }
 
-function renderReadings(readings){
-    const tbody = document.querySelector("#sensor-data-table-body");
+/*function renderReadings(readings){
     tbody.textContent= "";
     for(const reading of readings){
         tbody.append(createReadingRow(reading));
     }
+}*/
+
+function renderReadings(readings){
+    tableDiv.textContent= "";
+    let rowDataSet = [];
+    let rowData = [];
+    let idList = [];
+    const columnRowId = "sensor-data-table-header";
+    for(const data of readings){
+        idList.push(data.id);
+        rowData = [data.readingId, data.sensorId, `${data.sensorLocation.latitude}, ${data.sensorLocation.longitude}`,
+            data.estimatedDistanceToEpicenterKm, data.EstimatedMagnitude, data.recordedAt];
+        rowDataSet.push(rowData);
+    }
+    tableDiv.appendChild(createTable(columnRowId, idList, rowDataSet, thSensorText));
 }
 
+async function refreshSeismicAlarms(){
+    alarms = await getAllSeismicAlarms();
+    renderAlarms(alarms);
+}
 
-// Candidate for boilerplate: A different function to create header cells from a received list,
-// and another function to be called in a loop with the data from another received list for every element.
-function createReadingRow(reading){
-    const row = document.createElement("tr");
-    row.dataset.id = reading.id;
-
-    const readingIdCell = document.createElement("td");
-    readingIdCell.textContent = reading.readingId;
-
-    const sensorIdCell = document.createElement("td");
-    sensorIdCell.textContent = reading.sensorId;
-
-    const sensorLocationCell = document.createElement("td");
-    sensorLocationCell.textContent = reading.sensorLocation.latitude+", "+reading.sensorLocation.longitude;
-
-    const estimatedDistanceToEpicenterKmCell = document.createElement("td");
-    estimatedDistanceToEpicenterKmCell.textContent = reading.estimatedDistanceToEpicenterKm;
-
-    const estimatedMagnitudeCell = document.createElement("td");
-    estimatedMagnitudeCell.textContent = reading.estimatedMagnitude;
-
-    const recordedAtCell = document.createElement("td");
-    recordedAtCell.textContent = reading.recordedAt;
-
-    row.append(readingIdCell, sensorIdCell, sensorLocationCell, estimatedDistanceToEpicenterKmCell, estimatedMagnitudeCell, recordedAtCell);
-    return row;
+function renderAlarms(alarms){
+    tableDiv.textContent= "";
+    let rowDataSet = [];
+    let rowData = [];
+    let idList = [];
+    const columnRowId = "seismic-alarm-table-header";
+    for(const data of alarms){
+        idList.push(data.id);
+        rowData = [data.status, `${data.epicenter.latitude}, ${data.epicenter.longitude}`, data.magnitude]
+        rowDataSet.push(rowData);
+    }
+    tableDiv.appendChild(createTable(columnRowId, idList, rowDataSet, thAlarmText));
 }

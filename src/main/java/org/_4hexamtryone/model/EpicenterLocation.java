@@ -14,4 +14,12 @@ public class EpicenterLocation {
     }
 
     public EpicenterLocation(){}
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
 }

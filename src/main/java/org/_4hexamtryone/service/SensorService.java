@@ -21,10 +21,12 @@ public class SensorService {
 
     private final SensorRepository sensorRepository;
     private final AlarmRepository alarmRepository;
+    private final AlarmService alarmService;
 
-    public SensorService(SensorRepository sensorRepository, AlarmRepository alarmRepository){
+    public SensorService(SensorRepository sensorRepository, AlarmRepository alarmRepository, AlarmService alarmService){
         this.sensorRepository = sensorRepository;
         this.alarmRepository = alarmRepository;
+        this.alarmService = alarmService;
     }
 
     public List<SeismicReadingResponse> getAllReadings(){
@@ -37,8 +39,6 @@ public class SensorService {
     }
 
     public void createReading(List<SeismicReadingRequest> request){
-
-
         if(request.size() < 3){
             for(SeismicReadingRequest s : request){
                 sensorRepository.save(
@@ -66,7 +66,7 @@ public class SensorService {
                     magnitude,
                     seismicReadings
             );
-            alarmRepository.save(alarm);
+            alarmService.createAlarm(alarm);
         }
     }
 

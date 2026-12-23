@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/sensor-data")
 public class SensorController {
 
     private final SensorService sensorService;
@@ -17,12 +17,12 @@ public class SensorController {
         this.sensorService = sensorService;
     }
 
-    @PostMapping("/sensor-data")
+    @PostMapping
     void createReading(@RequestBody List<SeismicReadingRequest> event){
         sensorService.createReading(event);
     }
 
-    @GetMapping("/sensor-data")
+    @GetMapping
     List<SeismicReadingResponse> getAllReadings(){
         return sensorService.getAllReadings();
     }
