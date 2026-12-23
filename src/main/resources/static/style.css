@@ -1,0 +1,15 @@
+td {
+    border: solid black;
+}
+
+.active-btn{
+
+}
+
+.false-btn{
+
+}
+
+.not-active-btn{
+    visibility: hidden;
+}

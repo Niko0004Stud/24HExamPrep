@@ -8,7 +8,7 @@ public record SeismicAlarmResponse(
         Long id,
         AlarmStatus status,
         EpicenterLocationResponse epicenter,
-        Double magnitude,
+        Double averageMagnitude,
         List<SeismicReadingResponse> readings
 ) {
 }

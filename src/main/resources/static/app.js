@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", init);
 async function init(){
     document.querySelector("#sensor-data-btn").addEventListener("click", await refreshSensorReadings);
     document.querySelector("#seismic-alarm-btn").addEventListener("click", await refreshSeismicAlarms);
+    document.querySelector("")
 }
 
 async function refreshSensorReadings(){
@@ -38,7 +39,7 @@ function renderReadings(readings){
     for(const data of readings){
         idList.push(data.id);
         rowData = [data.readingId, data.sensorId, `${data.sensorLocation.latitude}, ${data.sensorLocation.longitude}`,
-            data.estimatedDistanceToEpicenterKm, data.EstimatedMagnitude, data.recordedAt];
+            data.estimatedDistanceToEpicenterKm, data.estimatedMagnitude, data.recordedAt];
         rowDataSet.push(rowData);
     }
     tableDiv.appendChild(createTable(columnRowId, idList, rowDataSet, thSensorText));
@@ -53,12 +54,16 @@ function renderAlarms(alarms){
     tableDiv.textContent= "";
     let rowDataSet = [];
     let rowData = [];
+    const activeBtn = {text: "Confirm", class: "active-btn"};
+    const falseAlarmBtn = {text: "False alarm", class: "false-btn"};
+    const notActiveBtn = {text: "Close", class: "not-active-btn"};
+    let rowBtnList = [activeBtn, falseAlarmBtn, notActiveBtn];
     let idList = [];
     const columnRowId = "seismic-alarm-table-header";
     for(const data of alarms){
         idList.push(data.id);
-        rowData = [data.status, `${data.epicenter.latitude}, ${data.epicenter.longitude}`, data.magnitude]
+        rowData = [data.status, `${data.epicenter.latitude}, ${data.epicenter.longitude}`, data.averageMagnitude, "tbd"]
         rowDataSet.push(rowData);
     }
-    tableDiv.appendChild(createTable(columnRowId, idList, rowDataSet, thAlarmText));
+    tableDiv.appendChild(createTable(columnRowId, idList, rowDataSet, thAlarmText, rowBtnList));
 }

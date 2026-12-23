@@ -26,7 +26,7 @@ export function createReadingRow(rowData){
     return row;
 }
 
-export function createRow(rowId, rowData){
+export function createRow(rowId, rowData, rowBtnList){
     const row = document.createElement("tr");
     row.dataset.id = rowId;
 
@@ -35,11 +35,26 @@ export function createRow(rowId, rowData){
         cell.textContent = rowText;
         row.appendChild(cell);
     }
+
+    if(rowBtnList !== undefined){
+        for(const btn of rowBtnList){
+            const actionCell = document.createElement("td");
+
+            const rowBtn = document.createElement("button");
+            rowBtn.textContent = btn.text;
+            rowBtn.classList = btn.class;
+            rowBtn.setAttribute("data-action", btn.class);
+            rowBtn.addEventListener("click", async (event) =>{
+
+            })
+            actionCell.appendChild(rowBtn);
+            row.append(actionCell);
+        }
+    }
     return row;
 }
 
-
-export function createTable(columnRowId, idList, rowDataSet, thText){
+export function createTable(columnRowId, idList, rowDataSet, thText, rowBtnList){
     const table = document.createElement("table");
     table.classList = "sensor-data-table";
 
@@ -64,7 +79,7 @@ export function createTable(columnRowId, idList, rowDataSet, thText){
 
     for(const rowData of rowDataSet){
         for(const rowId of idList){
-            tbody.append(createRow(rowId, rowData));
+            tbody.append(createRow(rowId, rowData, rowBtnList));
         }
     }
 
